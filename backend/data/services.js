@@ -1,4 +1,4 @@
-export const WHATSAPP_NUMBER = "919489922054";
+export const WHATSAPP_NUMBER = "917558186321";
 export const CONTACT_EMAIL = "hello@grapec.in";
 
 export function buildWhatsAppUrl(message) {
