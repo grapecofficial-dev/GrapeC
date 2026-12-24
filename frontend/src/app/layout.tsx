@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import { Inter, Plus_Jakarta_Sans, Montserrat, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -8,33 +7,6 @@ import { JsonLd } from "@/components/JsonLd";
 import { MotionProvider, ScrollProgressBar } from "@/components/MotionPrimitives";
 import { GrapeBotWidget } from "@/components/chatbot/GrapeBotWidget";
 import { SITE } from "@/lib/site";
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  variable: "--font-jakarta",
-  weight: ["500", "600", "700", "800"],
-  display: "swap",
-});
-
-const montserrat = Montserrat({
-  subsets: ["latin"],
-  variable: "--font-montserrat",
-  weight: ["600", "700"],
-  display: "swap",
-});
-
-const jetbrains = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains",
-  weight: ["400", "500"],
-  display: "swap",
-});
 
 export const viewport: Viewport = {
   themeColor: "#ffffff",
@@ -152,12 +124,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      data-gc-loading="1"
-      className={`${inter.variable} ${jakarta.variable} ${montserrat.variable} ${jetbrains.variable}`}
-      suppressHydrationWarning
-    >
+    <html lang="en" data-gc-loading="1" suppressHydrationWarning>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Montserrat:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+        />
+      </head>
       <body className="flex min-h-screen flex-col bg-white text-body antialiased">
         <noscript>
           <style>{`html[data-gc-loading="1"] body{overflow:auto}html[data-gc-loading="1"] body>*{visibility:visible!important}#gc-boot-cover{display:none!important}`}</style>

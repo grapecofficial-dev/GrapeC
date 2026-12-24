@@ -26,6 +26,13 @@
 }
 
 @layer base {
+  :root {
+    --font-inter: "Inter";
+    --font-jakarta: "Plus Jakarta Sans";
+    --font-montserrat: "Montserrat";
+    --font-jetbrains: "JetBrains Mono";
+  }
+
   html {
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
