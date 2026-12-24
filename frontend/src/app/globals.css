@@ -1,0 +1,434 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-white: #ffffff;
+  --color-neutral-soft: #f7f8f5;
+  --color-lavender: #f5f0fa;
+  --color-lavender-deep: #ece3f6;
+  --color-plum: #260638;
+  --color-plum-soft: #3a1450;
+  --color-purple: #6500a8;
+  --color-purple-hover: #4f0085;
+  --color-purple-tint: #f1e6f9;
+  --color-green: #69b82b;
+  --color-green-dark: #3f7812;
+  --color-green-tint: #eef7e6;
+  --color-ink: #260638;
+  --color-body: #453652;
+  --color-muted: #665872;
+  --color-border: #e5dfec;
+  --color-border-neutral: #e2e5dd;
+
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-jakarta), var(--font-inter), system-ui, sans-serif;
+  --font-brand: var(--font-montserrat), var(--font-jakarta), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: #ffffff;
+    color: #260638;
+  }
+
+  body {
+    background-color: #ffffff;
+    color: #453652;
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    color: #260638;
+    letter-spacing: -0.025em;
+  }
+
+  ::selection {
+    background-color: #ece3f6;
+    color: #260638;
+  }
+}
+
+/* Subtle editorial link underline animation */
+.link-underline {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+.link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.link-underline:hover::after,
+.link-underline:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Scroll reveal animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Brand preloader — subtle, crisp, light-first */
+@keyframes gcDrop {
+  from {
+    transform: translateY(-48px) scale(0.75);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+@keyframes gcLeafIn {
+  from {
+    transform: scale(0.2) rotate(32deg);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+@keyframes gcPop {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.25, 0.78);
+  }
+  68% {
+    transform: scale(0.9, 1.15);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes gcFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.gc-grape {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gcDrop 0.45s cubic-bezier(0.22, 1.35, 0.36, 1) both;
+}
+.gc-grape-pop {
+  animation: gcPop 0.4s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+.gc-leaf {
+  transform-origin: 740px 250px;
+  animation: gcLeafIn 0.42s 0.38s cubic-bezier(0.22, 1.2, 0.36, 1) both;
+}
+.gc-fade-up {
+  animation: gcFadeUp 0.45s 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .gc-grape,
+  .gc-leaf,
+  .gc-fade-up,
+  .gc-grape-pop {
+    animation: none !important;
+  }
+}
+
+/* Focus visibility for accessibility */
+:focus-visible {
+  outline: 2px solid #6500a8;
+  outline-offset: 2px;
+}
+
+/* Editorial justified body copy — clean straight edges on tablet/desktop,
+   comfortable left-align on narrow mobile screens to prevent word-spacing rivers */
+.prose-justify {
+  text-align: left;
+  text-wrap: pretty;
+}
+@media (min-width: 640px) {
+  .prose-justify {
+    text-align: justify;
+    text-justify: inter-word;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+  }
+}
+
+/* Strict preloader-first lock: hides page content until preloader completes or is skipped */
+html[data-gc-loading="1"] body {
+  overflow: hidden;
+}
+html[data-gc-loading="1"] body > *:not(#gc):not(#gc-flash):not(#gc-boot-cover) {
+  visibility: hidden !important;
+}
+
+/* Balanced multi-line headings */
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+/* Typewriter blinking cursor (leaf green accent) */
+@keyframes gcCaretBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+.gc-caret {
+  animation: gcCaretBlink 0.9s steps(1) infinite;
+}
+
+/* Subtle, restrained deep-plum to primary-purple shimmer for editorial accent */
+@keyframes gcTextShimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+.text-brand-shift {
+  background: linear-gradient(90deg, #260638 0%, #6500a8 50%, #260638 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gcTextShimmer 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gc-caret, .text-brand-shift {
+    animation: none !important;
+  }
+  .text-brand-shift {
+    color: #260638;
+    background: none;
+  }
+}
+
+/* Smooth editorial infinite marquee (pauses on hover, respects reduced motion) */
+@keyframes gcMarquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.gc-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: gcMarquee 32s linear infinite;
+}
+.gc-marquee-wrap:hover .gc-marquee-track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .gc-marquee-track {
+    animation: none !important;
+    flex-wrap: wrap;
+    width: auto;
+  }
+}
+
+/* =====================================================================
+   GRAPEBOT MASCOT ANIMATIONS (CSS compositor-friendly transforms)
+   ===================================================================== */
+@keyframes gbFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+@keyframes gbSleepBreathe {
+  0%, 100% { transform: translateY(6px) scaleY(0.95) rotate(-4deg); }
+  50% { transform: translateY(8px) scaleY(0.91) rotate(-6deg); }
+}
+@keyframes gbWalkBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes gbLegSwingL {
+  0%, 100% { transform: rotate(-16deg); }
+  50% { transform: rotate(16deg); }
+}
+@keyframes gbLegSwingR {
+  0%, 100% { transform: rotate(16deg); }
+  50% { transform: rotate(-16deg); }
+}
+@keyframes gbArmWave {
+  0%, 100% { transform: rotate(-10deg); }
+  50% { transform: rotate(18deg); }
+}
+@keyframes gbLeafSway {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(7deg); }
+}
+@keyframes gbFlamePulse {
+  0%, 100% { transform: scaleY(0.88) scaleX(0.95); opacity: 0.92; }
+  50% { transform: scaleY(1.22) scaleX(1.08); opacity: 1; }
+}
+@keyframes gbBlink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.1); }
+}
+@keyframes gbZzz {
+  0% { transform: translate(0, 6px) scale(0.7); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: translate(12px, -22px) scale(1.1); opacity: 0; }
+}
+@keyframes gbDizzyWobble {
+  0%, 100% { transform: rotate(-7deg) translateX(-2px); }
+  50% { transform: rotate(7deg) translateX(2px); }
+}
+@keyframes gbStarsOrbit {
+  0% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-5px) scale(1.05); }
+  100% { transform: translateY(0) scale(1); }
+}
+/* True 3D-illusion elliptical cartoon star orbit around crown (cx=110, cy=26, rx=58, ry=15) */
+@keyframes gbOrbitRing {
+  0%   { transform: translate(168px, 26px) scale(0.95) rotate(0deg); opacity: 0.92; }
+  25%  { transform: translate(110px, 41px) scale(1.18) rotate(90deg); opacity: 1; }
+  50%  { transform: translate(52px, 26px) scale(0.92) rotate(180deg); opacity: 0.9; }
+  75%  { transform: translate(110px, 11px) scale(0.72) rotate(270deg); opacity: 0.58; }
+  100% { transform: translate(168px, 26px) scale(0.95) rotate(360deg); opacity: 0.92; }
+}
+@keyframes gbSpiralSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes gbDanceBounce {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  25% { transform: translateY(-8px) rotate(3deg); }
+  50% { transform: translateY(0) rotate(3deg); }
+  75% { transform: translateY(-8px) rotate(-3deg); }
+}
+@keyframes gbDanceLegL {
+  0%, 100% { transform: rotate(-10deg); }
+  50% { transform: rotate(12deg); }
+}
+@keyframes gbDanceLegR {
+  0%, 100% { transform: rotate(12deg); }
+  50% { transform: rotate(-10deg); }
+}
+@keyframes gbStretch {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: translateY(-5px) scaleY(1.07) scaleX(0.96); }
+}
+@keyframes gbArmUpL {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(22deg); }
+}
+@keyframes gbArmUpR {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-28deg); }
+}
+@keyframes gbHeadPeek {
+  0%, 100% { transform: rotate(0deg); }
+  30% { transform: rotate(-8deg) translateX(-3px); }
+  70% { transform: rotate(8deg) translateX(3px); }
+}
+@keyframes gbEyesLook {
+  0%, 100% { transform: translateX(0); }
+  30% { transform: translateX(-4px); }
+  70% { transform: translateX(4px); }
+}
+@keyframes gbNoteFloat {
+  0% { transform: translate(0, 6px) scale(0.75); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: translate(6px, -24px) scale(1.1); opacity: 0; }
+}
+@keyframes gbClickRipple {
+  0% { transform: translate(-50%, -50%) scale(0.3); opacity: 0.9; }
+  100% { transform: translate(-50%, -50%) scale(2.1); opacity: 0; }
+}
+@keyframes gbBoostTilt {
+  0%, 100% { transform: translateY(-4px) rotate(12deg); }
+  50% { transform: translateY(-9px) rotate(16deg); }
+}
+
+.gb-body-idle { transform-box: fill-box; transform-origin: center bottom; animation: gbFloat 2.8s ease-in-out infinite; }
+.gb-body-sleep { transform-box: fill-box; transform-origin: center bottom; animation: gbSleepBreathe 3.2s ease-in-out infinite; }
+.gb-body-walk { transform-box: fill-box; transform-origin: center bottom; animation: gbWalkBob 0.36s ease-in-out infinite; }
+.gb-body-boost { transform-box: fill-box; transform-origin: center bottom; animation: gbBoostTilt 0.25s ease-in-out infinite; }
+.gb-body-dizzy { transform-box: fill-box; transform-origin: center bottom; animation: gbDizzyWobble 0.34s ease-in-out infinite; }
+.gb-body-dance { transform-box: fill-box; transform-origin: center bottom; animation: gbDanceBounce 0.6s ease-in-out infinite; }
+.gb-body-stretch { transform-box: fill-box; transform-origin: center bottom; animation: gbStretch 1.4s ease-in-out infinite; }
+.gb-leg-l { transform-origin: 90px 182px; animation: gbLegSwingL 0.36s ease-in-out infinite; }
+.gb-leg-r { transform-origin: 130px 182px; animation: gbLegSwingR 0.36s ease-in-out infinite; }
+.gb-dance-leg-l { transform-origin: 90px 182px; animation: gbDanceLegL 0.6s ease-in-out infinite; }
+.gb-dance-leg-r { transform-origin: 130px 182px; animation: gbDanceLegR 0.6s ease-in-out infinite; }
+.gb-arm-l { transform-origin: 72px 142px; animation: gbLegSwingR 0.36s ease-in-out infinite; }
+.gb-arm-r { transform-origin: 148px 142px; animation: gbLegSwingL 0.36s ease-in-out infinite; }
+.gb-arm-dance-r { transform-origin: 148px 142px; animation: gbArmUpR 0.55s ease-in-out infinite; }
+.gb-arm-stretch-l { transform-origin: 72px 142px; animation: gbArmUpL 1.4s ease-in-out infinite; }
+.gb-arm-stretch-r { transform-origin: 148px 142px; animation: gbArmUpR 1.4s ease-in-out infinite; }
+.gb-arm-wave { transform-origin: 72px 142px; animation: gbArmWave 0.34s ease-in-out infinite; }
+.gb-leaf-sway { transform-origin: 114px 50px; animation: gbLeafSway 2.4s ease-in-out infinite; }
+.gb-flame { transform-box: fill-box; transform-origin: center top; animation: gbFlamePulse 0.14s ease-in-out infinite; }
+.gb-flame-delay { animation-delay: 0.07s; }
+.gb-eye-blink { transform-box: fill-box; transform-origin: center; animation: gbBlink 4.2s ease-in-out infinite; }
+.gb-head-sleep { transform-origin: 110px 125px; transform: rotate(-6deg); }
+.gb-head-dizzy { transform-origin: 110px 125px; animation: gbDizzyWobble 0.4s ease-in-out infinite; }
+.gb-head-peek { transform-origin: 110px 125px; animation: gbHeadPeek 2.4s ease-in-out infinite; }
+.gb-eyes-look { animation: gbEyesLook 2.4s ease-in-out infinite; }
+.gb-z1 { animation: gbZzz 2.4s ease-in-out infinite; }
+.gb-z2 { animation: gbZzz 2.4s 0.7s ease-in-out infinite; }
+.gb-z3 { animation: gbZzz 2.4s 1.4s ease-in-out infinite; }
+.gb-note-1 { animation: gbNoteFloat 1.5s ease-in-out infinite; }
+.gb-note-2 { animation: gbNoteFloat 1.5s 0.6s ease-in-out infinite; }
+.gb-star-orbit-a { animation: gbOrbitRing 1.35s linear infinite; }
+.gb-star-orbit-b { animation: gbOrbitRing 1.35s -0.34s linear infinite; }
+.gb-star-orbit-c { animation: gbOrbitRing 1.35s -0.68s linear infinite; }
+.gb-star-orbit-d { animation: gbOrbitRing 1.35s -1.01s linear infinite; }
+.gb-spiral-spin-l { transform-origin: 87px 92px; animation: gbSpiralSpin 0.9s linear infinite; }
+.gb-spiral-spin-r { transform-origin: 133px 92px; animation: gbSpiralSpin 0.9s linear infinite reverse; }
+.gc-click-ring {
+  position: fixed;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 2.5px solid #69b82b;
+  box-shadow: 0 0 0 4px rgba(101, 0, 168, 0.22);
+  pointer-events: none;
+  z-index: 2147483640;
+  animation: gbClickRipple 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gb-body-idle, .gb-body-sleep, .gb-body-walk, .gb-body-boost, .gb-body-dizzy,
+  .gb-body-dance, .gb-body-stretch, .gb-leg-l, .gb-leg-r, .gb-dance-leg-l, .gb-dance-leg-r,
+  .gb-arm-l, .gb-arm-r, .gb-arm-dance-r, .gb-arm-stretch-l, .gb-arm-stretch-r, .gb-arm-wave,
+  .gb-leaf-sway, .gb-flame, .gb-eye-blink, .gb-head-dizzy, .gb-head-peek, .gb-eyes-look,
+  .gb-z1, .gb-z2, .gb-z3, .gb-note-1, .gb-note-2,
+  .gb-star-orbit-a, .gb-star-orbit-b, .gb-star-orbit-c, .gb-star-orbit-d,
+  .gb-spiral-spin-l, .gb-spiral-spin-r, .gc-click-ring {
+    animation: none !important;
+  }
+}

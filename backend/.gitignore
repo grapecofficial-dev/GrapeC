@@ -1,0 +1,22 @@
+# GrapeC Backend (Express API) — Independent Deployment .gitignore
+node_modules/
+dist/
+coverage/
+
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+
+# Runtime customer submissions (do NOT commit personal data to Git)
+data/inquiries.json
+data/applications.json
+data/*.tmp
+
+# Logs & OS files
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+*.log
+.DS_Store
+Thumbs.db

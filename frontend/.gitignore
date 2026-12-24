@@ -1,0 +1,22 @@
+# GrapeC Frontend (Next.js) — Independent Deployment .gitignore
+node_modules/
+.next/
+out/
+build/
+.vercel/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# TypeScript & logs
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>GrapeBot Standalone Animated Chatbot — Demo</title>
+
+  <!-- =========================================================================
+       SAMPLE BACKGROUND STYLES — START (REMOVE WHEN ADDING TO YOUR MAIN SITE)
+       ========================================================================= -->
+  <style>
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, sans-serif;
+      background: #ffffff;
+      color: #260638;
+      line-height: 1.65;
+    }
+    .sample-hero {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 80px 24px 48px;
+    }
+    .sample-hero h1 { font-size: clamp(2rem, 4vw, 3rem); margin: 0 0 12px; }
+    .sample-hero p { color: #453652; max-width: 60ch; }
+    .sample-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+    .sample-btn {
+      border: 1px solid #e5dfec;
+      background: #6500a8;
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .sample-btn.alt { background: #fff; color: #260638; }
+    .sample-band {
+      background: #f5f0fa;
+      padding: 96px 24px;
+      text-align: center;
+      border-top: 1px solid #e5dfec;
+    }
+    .sample-spacer { height: 700px; display: flex; align-items: center; justify-content: center; color: #665872; }
+  </style>
+  <!-- =========================================================================
+       SAMPLE BACKGROUND STYLES — END (REMOVE WHEN ADDING TO YOUR MAIN SITE)
+       ========================================================================= -->
+
+  <!-- =========================================================================
+       GRAPEBOT CHATBOT STYLES — START (COPY THIS BLOCK TO YOUR MAIN WEBSITE)
+       ========================================================================= -->
+  <style id="grapebot-styles">
+    #gb-mascot {
+      position: fixed;
+      left: 0;
+      bottom: 8px;
+      z-index: 9998;
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #gb-mascot.dragging { transition: none; cursor: grabbing; }
+    #gb-mascot.dashing { transition: transform 0.56s cubic-bezier(0.22, 1.15, 0.36, 1); }
+    #gb-mascot svg { width: 92px; height: 92px; overflow: visible; filter: drop-shadow(0 6px 10px rgba(38,6,56,0.18)); }
+    @media (max-width: 1024px) { #gb-mascot svg { width: 78px; height: 78px; } }
+    @media (max-width: 640px) { #gb-mascot svg { width: 56px; height: 56px; } }
+    #gb-bubble {
+      position: absolute;
+      top: -34px;
+      left: 50%;
+      transform: translateX(-50%);
+      white-space: nowrap;
+      background: #fff;
+      border: 1px solid #e5dfec;
+      color: #260638;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      box-shadow: 0 6px 18px rgba(38,6,56,0.12);
+      pointer-events: none;
+    }
+    #gb-chat-dock {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 12px;
+    }
+    #gb-panel {
+      width: min(92vw, 360px);
+      height: min(72vh, 490px);
+      display: none;
+      flex-direction: column;
+      background: #fff;
+      border: 1px solid #e5dfec;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 22px 54px rgba(38,6,56,0.18);
+    }
+    #gb-panel.open { display: flex; }
+    .gb-head { background: #260638; color: #fff; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; }
+    .gb-modes { display: flex; gap: 8px; padding: 8px 12px; background: #f5f0fa; border-bottom: 1px solid #e5dfec; }
+    .gb-modes button, .gb-modes a { flex: 1; text-align: center; text-decoration: none; padding: 7px 10px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .gb-mode-tree { background: #fff; color: #260638; border: 1px solid #e5dfec; }
+    .gb-mode-wa { background: #3f7812; color: #fff; border: 0; }
+    .gb-body { flex: 1; overflow-y: auto; padding: 14px; background: #f7f8f5; display: flex; flex-direction: column; gap: 10px; }
+    .gb-msg { max-width: 88%; padding: 9px 12px; border-radius: 12px; font-size: 13px; white-space: pre-line; }
+    .gb-msg.bot { background: #fff; border: 1px solid #e5dfec; align-self: flex-start; }
+    .gb-msg.user { background: #6500a8; color: #fff; align-self: flex-end; }
+    .gb-opt { background: #fff; border: 1px solid #e5dfec; border-radius: 8px; padding: 8px 10px; text-align: left; font-size: 12px; font-weight: 600; color: #260638; cursor: pointer; text-decoration: none; }
+    .gb-opt:hover { border-color: #6500a8; background: #f5f0fa; color: #6500a8; }
+    .gb-opt.wa { background: #eef7e6; border-color: rgba(63,120,18,0.28); color: #3f7812; }
+    .gb-launch { background: #6500a8; color: #fff; border: 0; border-radius: 999px; padding: 10px 18px; font-weight: 600; cursor: pointer; box-shadow: 0 10px 26px rgba(101,0,168,0.28); }
+    .gb-foot { display: flex; justify-content: space-between; padding: 8px 14px; background: #fff; border-top: 1px solid #e5dfec; font-size: 11px; }
+    @keyframes gbBob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+    @keyframes gbDizzy { 0%,100%{transform:rotate(-7deg)} 50%{transform:rotate(7deg)} }
+    @keyframes gbFlame { 0%,100%{transform:scaleY(.9)} 50%{transform:scaleY(1.25)} }
+    .gb-anim-walk { animation: gbBob .35s ease-in-out infinite; }
+    .gb-anim-dizzy { animation: gbDizzy .32s ease-in-out infinite; }
+    .gb-anim-flame { transform-origin: center top; animation: gbFlame .14s ease-in-out infinite; }
+  </style>
+  <!-- =========================================================================
+       GRAPEBOT CHATBOT STYLES — END
+       ========================================================================= -->
+</head>
+<body>
+
+  <!-- =========================================================================
+       SAMPLE BACKGROUND MARKUP — START (REMOVE WHEN ADDING TO YOUR MAIN WEBSITE)
+       ========================================================================= -->
+  <main>
+    <section class="sample-hero">
+      <h1>Sample Website Background</h1>
+      <p>
+        This section is only a placeholder so you can test GrapeBot sleeping in the bottom-left
+        corner, waking up on scroll/click, walking along the bottom as you scroll, firing its
+        boosters to dash toward any clicked button, spinning dizzy with stars when held &amp;
+        dragged, and waving bye when you leave the tab!
+      </p>
+      <div class="sample-actions">
+        <button class="sample-btn" type="button">Test Booster Dash 1</button>
+        <button class="sample-btn alt" type="button">Test Booster Dash 2</button>
+      </div>
+    </section>
+    <section class="sample-band">Scroll down to watch GrapeBot walk across the page!</section>
+    <div class="sample-spacer">Move your cursor above the top edge or switch tabs to see GrapeBot say Bye!</div>
+  </main>
+  <!-- =========================================================================
+       SAMPLE BACKGROUND MARKUP — END (REMOVE WHEN ADDING TO YOUR MAIN WEBSITE)
+       ========================================================================= -->
+
+  <!-- =========================================================================
+       GRAPEBOT CHATBOT MARKUP & SCRIPT — START (COPY TO YOUR MAIN WEBSITE)
+       ========================================================================= -->
+  <div id="gb-mascot" data-grapebot="true" aria-label="Interactive GrapeBot Mascot">
+    <div id="gb-bubble">Zzz…</div>
+    <svg viewBox="0 0 220 245" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="sbp" cx=".35" cy=".3" r=".8">
+          <stop offset="0" stop-color="#c94af0"/><stop offset=".45" stop-color="#7c05b8"/><stop offset="1" stop-color="#32005f"/>
+        </radialGradient>
+        <linearGradient id="sbl" x1="0" y1="0" x2="1" y2="1"><stop offset=".1" stop-color="#94da18"/><stop offset="1" stop-color="#3d7a10"/></linearGradient>
+        <linearGradient id="sbf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#a6ff52"/><stop offset="1" stop-color="rgba(101,0,168,0)"/></linearGradient>
+      </defs>
+      <g id="gb-stars" style="display:none">
+        <circle cx="72" cy="30" r="6" fill="#f5c518"/><circle cx="148" cy="24" r="5" fill="#c94af0"/><circle cx="110" cy="14" r="5" fill="#69b82b"/>
+      </g>
+      <g id="gb-char-body">
+        <rect x="81" y="182" width="18" height="20" rx="7" fill="#fff" stroke="#6500a8" stroke-width="2.5"/>
+        <path d="M71 214c0-13 9-20 20-20s17 7 17 20c0 5-3 7-8 7H76c-3 0-5-2-5-7z" fill="#fff" stroke="#6500a8" stroke-width="2.5"/>
+        <path id="gb-fl1" class="gb-anim-flame" style="display:none" d="M79 221l9 38 9-38z" fill="url(#sbf)"/>
+        <rect x="121" y="182" width="18" height="20" rx="7" fill="#fff" stroke="#6500a8" stroke-width="2.5"/>
+        <path d="M112 214c0-13 7-20 17-20s20 7 20 20c0 5-2 7-5 7h-24c-5 0-8-2-8-7z" fill="#fff" stroke="#6500a8" stroke-width="2.5"/>
+        <path id="gb-fl2" class="gb-anim-flame" style="display:none" d="M123 221l9 38 9-38z" fill="url(#sbf)"/>
+        <rect x="96" y="122" width="28" height="10" rx="5" fill="#32005f"/>
+        <path d="M82 174h56c-1 13-11 20-28 20s-27-7-28-20z" fill="#fff" stroke="#6500a8" stroke-width="2.5"/>
+        <rect x="83" y="163" width="54" height="13" rx="6" fill="url(#sbp)" stroke="#510085" stroke-width="2"/>
+        <path d="M78 142c0-11 11-16 32-16s32 5 32 16c0 12-5 24-11 26H89c-6-2-11-14-11-26z" fill="#fff" stroke="#6500a8" stroke-width="2.6"/>
+        <path d="M114 48C114 34 123 19 144 15C150 15 151 22 146 25C133 28 125 36 123 50Z" fill="#562210"/>
+        <path d="M42 52C57 30 66 13 96 15C113 18 118 36 116 54C96 58 76 41 42 52Z" fill="url(#sbl)"/>
+        <path d="M55 82C55 56 79 42 110 42C141 42 165 56 165 82V94C165 117 142 130 110 130C78 130 55 117 55 94V82Z" fill="url(#sbp)"/>
+        <rect x="55" y="60" width="110" height="68" rx="28" fill="#fff" stroke="#6500a8" stroke-width="3"/>
+        <rect x="64" y="69" width="92" height="50" rx="20" fill="#230538"/>
+        <text id="gb-face" x="110" y="102" text-anchor="middle" fill="#fff" font-size="24" font-weight="700">u u</text>
+      </g>
+    </svg>
+  </div>
+
+  <div id="gb-chat-dock" data-grapebot="true">
+    <section id="gb-panel" aria-label="GrapeBot Quick Reply Chat">
+      <div class="gb-head"><strong>GrapeC</strong><button type="button" id="gb-close" style="background:none;border:0;color:#fff;font-size:18px;cursor:pointer">×</button></div>
+      <div class="gb-modes">
+        <button type="button" class="gb-mode-tree" id="gb-tree-reset">Quick Replies</button>
+        <a class="gb-mode-wa" target="_blank" rel="noopener noreferrer" href="https://wa.me/919489922054?text=Hi%20GrapeC%20Team!%20I%20would%20like%20to%20connect%20with%20an%20agent.">Connect Agent</a>
+      </div>
+      <div class="gb-body" id="gb-body"></div>
+      <div class="gb-foot">
+        <button type="button" id="gb-back" style="background:none;border:0;color:#6500a8;font-weight:600;cursor:pointer">← Back</button>
+        <span style="color:#665872">GrapeC</span>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function(){
+      var WA = "919489922054";
+      var TREE = {
+        root: { msg: "Hi! I'm GrapeBot. Choose a topic for quick answers or tap Connect Agent for WhatsApp!", opts: [
+          { label: "Web Development (from ₹4,499 / $54)", next: "web" },
+          { label: "AI Automation (from ₹5,499 / $66)", next: "ai" },
+          { label: "3D Design (from ₹4,999 / $60)", next: "d3" },
+          { label: "College Projects & IEEE Reports", next: "college" },
+          { label: "Connect to Agent (WhatsApp)", wa: "Hi GrapeC Team! I'd like to talk to an agent." }
+        ]},
+        web: { msg: "Websites built in Next.js, React & Node.js:\n• Basic: ₹4,499 / $54\n• Business: ₹14,999 / $179\n• Premium: ₹34,999 / $419\n• Enterprise: Custom", opts: [
+          { label: "Book on WhatsApp", wa: "Hi GrapeC Team! I'm interested in Website Services." }
+        ]},
+        ai: { msg: "n8n workflows, WhatsApp bots & AI agents:\n• Starter: ₹5,499 / $66\n• Business: ₹24,999 / $299\n• Advanced: ₹54,999 / $659\n• Enterprise: Custom", opts: [
+          { label: "Discuss AI on WhatsApp", wa: "Hi GrapeC Team! I'm interested in AI Automation." }
+        ]},
+        d3: { msg: "3D Architecture, Product & Animation:\n• Basic: ₹4,999 / $60\n• Professional: ₹18,999 / $227\n• Premium Suite: ₹44,999 / $539", opts: [
+          { label: "Discuss 3D on WhatsApp", wa: "Hi GrapeC Team! I'm interested in 3D Design." }
+        ]},
+        college: { msg: "Mini & Final-Year Projects (Software, IoT, Hardware, AI/ML) + PPT, DOCX, PDF & IEEE double-column papers.", opts: [
+          { label: "Share Syllabus on WhatsApp", wa: "Hi GrapeC Team! I need help with my College Project & Report." }
+        ]}
+      };
+
+      var mascot = document.getElementById("gb-mascot"), bubble = document.getElementById("gb-bubble");
+      var body = document.getElementById("gb-body"), face = document.getElementById("gb-face");
+      var stars = document.getElementById("gb-stars"), fl1 = document.getElementById("gb-fl1"), fl2 = document.getElementById("gb-fl2");
+      var animBody = document.getElementById("gb-char-body");
+      var x = 18, y = 0, rot = 0, awake = false, lastScroll = window.scrollY, stack = ["root"];
+      var dragging = false, startX = 0, startY = 0, lastX = 0, lastY = 0, ox = 18, oy = 0, travel = 0, tIdle, tBub;
+
+      function setPos(){ mascot.style.transform = "translate3d("+x+"px,"+y+"px,0) rotate("+rot+"deg)"; }
+      function say(txt, ms){ clearTimeout(tBub); bubble.textContent=txt; bubble.style.display=txt?"block":"none"; if(txt&&ms) tBub=setTimeout(function(){bubble.style.display="none";},ms); }
+      function setMood(m){
+        stars.style.display = m==="dizzy"?"block":"none";
+        fl1.style.display = fl2.style.display = m==="boost"?"block":"none";
+        animBody.className = m==="walk"?"gb-anim-walk":m==="dizzy"?"gb-anim-dizzy":"";
+        face.textContent = m==="sleep"?"u u":m==="dizzy"?"@ @":m==="boost"?"O O":"^ <";
+      }
+      function wake(){
+        if(awake)return; awake=true; setMood("wake"); say("Hello! I'm GrapeC!", 2200);
+        setTimeout(function(){ if(!panel.classList.contains("open")) say("Need help? Click me!", 4500); }, 2350);
+      }
+
+      window.addEventListener("scroll", function(){
+        if(dragging)return;
+        if(!awake){ wake(); return; }
+        var maxS = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+        x = 16 + (window.scrollY/maxS) * Math.max(window.innerWidth - 150, 40);
+        y = 0; setMood("walk"); setPos();
+        clearTimeout(tIdle); tIdle=setTimeout(function(){ setMood("idle"); }, 450);
+      }, { passive: true });
+
+      document.addEventListener("click", function(e){
+        if(e.target.closest("[data-grapebot]"))return;
+        var btn = e.target.closest("button,a");
+        if(!btn){ wake(); return; }
+        awake = true;
+        var r = btn.getBoundingClientRect();
+        x = Math.min(Math.max(r.left + r.width/2 - 39, 12), window.innerWidth - 92);
+        y = Math.min(Math.max(r.bottom - window.innerHeight + 18, -(window.innerHeight - 96)), 0);
+        mascot.classList.add("dashing"); setMood("boost"); setPos(); say("Zoom!", 900);
+        clearTimeout(tIdle); tIdle=setTimeout(function(){ mascot.classList.remove("dashing"); y=0; setMood("idle"); setPos(); }, 650);
+      });
+
+      document.addEventListener("mouseleave", function(e){ if(awake && e.clientY <= 4){ say("Bye! See you soon!", 2800); setMood("wave"); } });
+
+      mascot.addEventListener("pointerdown", function(e){
+        dragging=true; awake=true; mascot.classList.add("dragging"); mascot.setPointerCapture(e.pointerId);
+        startX=lastX=e.clientX; startY=lastY=e.clientY; ox=x; oy=y; travel=0; say("Wheee!", 0);
+      });
+      mascot.addEventListener("pointermove", function(e){
+        if(!dragging)return;
+        var dx=e.clientX-lastX, dy=e.clientY-lastY; lastX=e.clientX; lastY=e.clientY;
+        travel+=Math.hypot(dx,dy); rot+=dx*2+dy;
+        x=Math.min(Math.max(ox+(e.clientX-startX),8),window.innerWidth-86);
+        y=Math.min(Math.max(oy+(e.clientY-startY),-(window.innerHeight-90)),0);
+        setMood("boost"); setPos();
+      });
+      mascot.addEventListener("pointerup", function(){
+        if(!dragging)return; dragging=false; mascot.classList.remove("dragging");
+        rot=0; y=0;
+        if(travel>70){ setMood("dizzy"); say("Whoa… I'm dizzy!", 2600); clearTimeout(tIdle); tIdle=setTimeout(function(){setMood("idle");},2600); }
+        else { setMood("idle"); say("Hi there!", 1600); }
+        setPos();
+      });
+
+      function render(id){
+        var n = TREE[id];
+        var m = document.createElement("div"); m.className="gb-msg bot"; m.textContent=n.msg; body.appendChild(m);
+        n.opts.forEach(function(o){
+          var el = document.createElement(o.wa?"a":"button");
+          el.className = "gb-opt" + (o.wa?" wa":"");
+          el.textContent = o.label;
+          if(o.wa){ el.href="https://wa.me/"+WA+"?text="+encodeURIComponent(o.wa); el.target="_blank"; el.rel="noopener noreferrer"; }
+          else { el.type="button"; el.onclick=function(){ var u=document.createElement("div"); u.className="gb-msg user"; u.textContent=o.label; body.appendChild(u); stack.push(o.next); render(o.next); }; }
+          body.appendChild(el);
+        });
+        body.scrollTop = body.scrollHeight;
+      }
+
+      var panel = document.getElementById("gb-panel");
+      mascot.addEventListener("click", function(){ if(travel < 10){ panel.classList.toggle("open"); wake(); } });
+      document.getElementById("gb-close").onclick = function(){ panel.classList.remove("open"); };
+      document.getElementById("gb-tree-reset").onclick = function(){ stack=["root"]; body.innerHTML=""; render("root"); };
+      document.getElementById("gb-back").onclick = function(){ if(stack.length>1){ stack.pop(); render(stack[stack.length-1]); } };
+      render("root"); setPos();
+    })();
+  </script>
+  <!-- =========================================================================
+       GRAPEBOT CHATBOT MARKUP & SCRIPT — END
+       ========================================================================= -->
+</body>
+</html>
