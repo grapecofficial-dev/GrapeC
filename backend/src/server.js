@@ -73,6 +73,15 @@ app.use((err, _req, res, next) => {
   next(err);
 });
 
+app.get("/", (_req, res) => {
+  res.json({
+    service: "GrapeC API",
+    status: "ok",
+    health: "/api/health",
+    endpoints: ["/api/services", "/api/careers", "/api/faq"],
+  });
+});
+
 app.get("/api/health", (_req, res) => {
   res.json({
     status: "ok",
