@@ -1,6 +1,8 @@
 const API_BASE =
   process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") || "http://localhost:5000";
 
+const REQUEST_TIMEOUT_MS = 12000;
+
 export interface InquiryPayload {
   name: string;
   email: string;
@@ -10,6 +12,7 @@ export interface InquiryPayload {
   subject?: string;
   message: string;
   type?: "project" | "support";
+  website?: string; // honeypot anti-bot field
 }
 
 export interface InquiryResponse {
@@ -38,6 +41,7 @@ export interface CareerApplyPayload {
   portfolioUrl?: string;
   experience?: string;
   note?: string;
+  website?: string; // honeypot anti-bot field
 }
 
 export interface CareerApplyResponse {
@@ -47,19 +51,34 @@ export interface CareerApplyResponse {
 }
 
 async function requestJson<T>(path: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(`${API_BASE}${path}`, {
-    ...init,
-    headers: {
-      "Content-Type": "application/json",
-      ...(init?.headers || {}),
-    },
-  });
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
 
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok) {
-    throw new Error(data?.error || `Request failed (${res.status})`);
+  try {
+    const res = await fetch(`${API_BASE}${path}`, {
+      ...init,
+      signal: controller.signal,
+      headers: {
+        "Content-Type": "application/json",
+        ...(init?.headers || {}),
+      },
+    });
+
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      throw new Error(data?.error || `Request failed (${res.status})`);
+    }
+    return data as T;
+  } catch (err) {
+    if (err instanceof Error && err.name === "AbortError") {
+      throw new Error(
+        "Server took too long to respond (Render free tier may be waking up). Please retry in a few seconds or message us on WhatsApp."
+      );
+    }
+    throw err;
+  } finally {
+    clearTimeout(timeout);
   }
-  return data as T;
 }
 
 export async function submitInquiry(payload: InquiryPayload): Promise<InquiryResponse> {

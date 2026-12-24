@@ -10,8 +10,15 @@ import { SITE } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Careers at GrapeC — Join Our Digital Studio",
   description:
-    "Explore open roles at GrapeC across Next.js web engineering, AI automation, 3D visualization, IoT mentorship, and IEEE technical writing.",
-  alternates: { canonical: `${SITE.url}/careers` },
+    "Explore open roles at GrapeC across Next.js web engineering, AI automation, 3D visualization, digital marketing & video editing, IoT mentorship, and IEEE technical writing.",
+  alternates: { canonical: `${SITE.url}/careers/` },
+  openGraph: {
+    title: "Careers at GrapeC — Join Our Digital Studio",
+    description:
+      "Remote-friendly roles across Web, AI, 3D, Video Editing, Meta Ads, IoT & Technical Writing.",
+    url: `${SITE.url}/careers/`,
+    images: [{ url: "/images/about-team.webp", width: 1400, height: 933, alt: "Careers at GrapeC" }],
+  },
 };
 
 export default function CareersPage() {

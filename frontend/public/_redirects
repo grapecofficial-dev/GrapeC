@@ -1,0 +1,9 @@
+# =====================================================================
+# Cloudflare Pages Permanent Redirects (SEO-safe 301 WebP migration)
+# =====================================================================
+/images/*.jpg    /images/:splat.webp   301
+/images/*.jpeg   /images/:splat.webp   301
+/images/*.png    /images/:splat.webp   301
+/brand/*.jpg     /brand/:splat.webp    301
+/brand/*.jpeg    /brand/:splat.webp    301
+/brand/*.png     /brand/:splat.webp    301

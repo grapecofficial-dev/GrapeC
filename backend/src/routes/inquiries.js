@@ -5,13 +5,40 @@ import {
   generateReferenceId,
   sanitizeText,
   isValidEmail,
+  isValidTicketId,
 } from "../lib/store.js";
+import { createRateLimiter } from "../lib/rateLimit.js";
 
 const router = Router();
 const COLLECTION = "inquiries.json";
+const ALLOWED_TYPES = new Set(["project", "support"]);
 
-router.post("/", async (req, res) => {
+const submitLimiter = createRateLimiter({
+  windowMs: 15 * 60 * 1000,
+  max: 10,
+  message: "Too many submissions from your network. Please try again in 15 minutes or chat on WhatsApp.",
+});
+
+const lookupLimiter = createRateLimiter({
+  windowMs: 5 * 60 * 1000,
+  max: 30,
+  message: "Too many ticket lookup attempts. Please wait a moment.",
+});
+
+router.post("/", submitLimiter, async (req, res) => {
   try {
+    // Honeypot anti-bot check (real users leave hidden `website` empty)
+    const honeypot = sanitizeText(req.body?.website, 100);
+    if (honeypot) {
+      return res.status(201).json({
+        success: true,
+        ticketId: generateReferenceId("GC"),
+        status: "Received",
+        createdAt: new Date().toISOString(),
+        message: "Thank you for contacting GrapeC. Your request has been logged.",
+      });
+    }
+
     const name = sanitizeText(req.body?.name, 120);
     const email = sanitizeText(req.body?.email, 160).toLowerCase();
     const phone = sanitizeText(req.body?.phone, 40);
@@ -19,7 +46,8 @@ router.post("/", async (req, res) => {
     const plan = sanitizeText(req.body?.plan, 100);
     const subject = sanitizeText(req.body?.subject, 160);
     const message = sanitizeText(req.body?.message, 3000);
-    const type = sanitizeText(req.body?.type, 40) || "project";
+    const rawType = sanitizeText(req.body?.type, 40).toLowerCase();
+    const type = ALLOWED_TYPES.has(rawType) ? rawType : "project";
 
     if (!name || name.length < 2) {
       return res.status(400).json({ error: "Please enter your full name." });
@@ -62,16 +90,18 @@ router.post("/", async (req, res) => {
       message: "Thank you for contacting GrapeC. Your request has been logged.",
     });
   } catch (err) {
-    console.error("[inquiries:POST]", err);
+    console.error("[inquiries:POST]", err?.message || err);
     res.status(500).json({ error: "Unable to save your request right now. Please try WhatsApp." });
   }
 });
 
-router.get("/status/:ticketId", async (req, res) => {
+router.get("/status/:ticketId", lookupLimiter, async (req, res) => {
   try {
     const ticketId = sanitizeText(req.params.ticketId, 40).toUpperCase();
-    if (!ticketId) {
-      return res.status(400).json({ error: "Ticket ID is required." });
+    if (!ticketId || !isValidTicketId(ticketId)) {
+      return res.status(400).json({
+        error: "Invalid ticket ID format. Example: GC-26-A1B2C3.",
+      });
     }
 
     const items = await readCollection(COLLECTION);
@@ -94,7 +124,7 @@ router.get("/status/:ticketId", async (req, res) => {
       updatedAt: match.updatedAt,
     });
   } catch (err) {
-    console.error("[inquiries:status]", err);
+    console.error("[inquiries:status]", err?.message || err);
     res.status(500).json({ error: "Unable to look up ticket status right now." });
   }
 });

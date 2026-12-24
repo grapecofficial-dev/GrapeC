@@ -5,13 +5,14 @@ services:
     runtime: node
     rootDir: backend
     plan: free
-    buildCommand: npm install
+    buildCommand: npm ci
     startCommand: npm start
     healthCheckPath: /api/health
+    autoDeploy: true
     envVars:
       - key: NODE_ENV
         value: production
       - key: PORT
         value: 5000
       - key: FRONTEND_ORIGIN
-        sync: false
+        value: https://grapec.in,https://www.grapec.in,https://grapec.pages.dev

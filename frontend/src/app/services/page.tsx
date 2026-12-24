@@ -12,7 +12,14 @@ export const metadata: Metadata = {
   title: "Services — Web, AI Automation, 3D Design, College Projects & Digital Marketing",
   description:
     "Explore GrapeC's five specialized digital practices: website development, AI automation and chatbots, 3D design visualization, college projects with IEEE reports, and digital marketing.",
-  alternates: { canonical: `${SITE.url}/services` },
+  alternates: { canonical: `${SITE.url}/services/` },
+  openGraph: {
+    title: "Services — Web, AI, 3D, College Projects & Digital Marketing | GrapeC",
+    description:
+      "Transparent INR/USD packages across five core digital practices with direct WhatsApp support.",
+    url: `${SITE.url}/services/`,
+    images: [{ url: "/images/hero-studio.webp", width: 1400, height: 933, alt: "GrapeC Services" }],
+  },
 };
 
 export default function ServicesOverviewPage() {

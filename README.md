@@ -1,90 +1,72 @@
 # GrapeC — Digital Service Company
 
-A full-stack, responsive, SEO-optimized website for **GrapeC**, built with a clean, deployment-ready **frontend + backend** monorepo architecture.
+A full-stack, responsive, SEO-optimized website for **GrapeC**, built for **Cloudflare Pages (frontend)** + **Render (backend)**.
 
 ## Project Structure
 
 ```text
 GrapeC/
-├── .gitignore              # Blocks node_modules, .next, .env, runtime data & logs
+├── .gitignore              # Blocks node_modules, .next, out, .env, runtime data & logs
 ├── .gitattributes          # Normalizes line endings across Windows & Linux
 ├── .nvmrc                  # Recommended Node LTS version (20)
-├── render.yaml             # One-click Render blueprint for backend API
+├── render.yaml             # Render blueprint for Express backend API
 ├── package.json            # Root scripts to run frontend + backend together
-├── frontend/               # Next.js 15 (App Router, TypeScript, Tailwind CSS v4)
-│   ├── .gitignore          # Independent frontend deployment ignore rules
-│   ├── vercel.json         # Ready-to-deploy Vercel configuration
+├── frontend/               # Next.js 15 static export for Cloudflare Pages (./out)
+│   ├── .gitignore
+│   ├── .env                # Production env vars (git-ignored)
+│   ├── wrangler.toml       # Cloudflare Pages build output config
 │   ├── chatbot-standalone/ # Copy-pasteable GrapeC animated chatbot demo
 │   ├── preloader/          # Original brand preloader reference files
 │   ├── public/
+│   │   ├── _headers        # Cloudflare Edge HSTS, CSP, security & cache headers
+│   │   ├── _redirects      # Cloudflare 301 WebP legacy image redirects
 │   │   ├── brand/          # Official GrapeC logo, wordmark & mascot (.webp)
 │   │   ├── images/         # Optimized local studio photography (.webp)
 │   │   └── grapec-preloader.js
 │   └── src/
-│       ├── app/            # Home, Services (5 dedicated pages), About, Careers, Support, SEO routes
+│       ├── app/            # Home, Services (5 pages), About, Careers, Support, SEO routes
 │       ├── components/     # Layout, Motion, Typewriter, Service views & GrapeC Chatbot
-│       └── lib/            # Typed API client, site metadata, structured data catalog
-└── backend/                # Node.js + Express REST API
-    ├── .gitignore          # Independent backend deployment ignore rules
+│       └── lib/            # Typed API client with timeout, site metadata & catalogs
+└── backend/                # Node.js + Express hardened REST API for Render
+    ├── .gitignore
+    ├── .env                # Production env vars (git-ignored)
     ├── data/               # Source catalogs (services.js, company.js)
     └── src/
-        ├── server.js
-        ├── lib/store.js
-        └── routes/         # services, company, inquiries, careers
+        ├── server.js       # Helmet, multi-origin CORS, proxy trust, body limits & error guards
+        ├── lib/
+        │   ├── store.js    # Serialized atomic writes, control-char sanitizing & URL checks
+        │   └── rateLimit.js # Global + per-route anti-spam rate limiting
+        └── routes/         # services, company, inquiries (honeypot), careers (honeypot)
 ```
 
 ## Five Core Services
 
-1. **Web Development** (`/services/web-development`) — from ₹4,499 / $54
-2. **AI Automation & Chatbots** (`/services/ai-automation`) — from ₹5,499 / $66
-3. **3D Design & Visualization** (`/services/3d-design`) — from ₹4,999 / $60
-4. **College Projects & Reports** (`/services/college-projects`) — Custom Quote
-5. **Digital Marketing** (`/services/digital-marketing`) — from ₹4,999 / $60/mo *(Video Editing, Meta Ads, Post Making & Posting)*
+1. **Web Development** (`/services/web-development/`) — from ₹4,499 / $54
+2. **AI Automation & Chatbots** (`/services/ai-automation/`) — from ₹5,499 / $66
+3. **3D Design & Visualization** (`/services/3d-design/`) — from ₹4,999 / $60
+4. **College Projects & Reports** (`/services/college-projects/`) — Custom Quote
+5. **Digital Marketing** (`/services/digital-marketing/`) — from ₹4,999 / $60/mo *(Video Editing, Meta Ads, Post Making & Posting)*
 
-## Color System
+## Deploy to Production
 
-| Role | Color | Target Proportion |
-| :--- | :--- | :--- |
-| White / Soft Neutral (`#FFFFFF`, `#F7F8F5`) | Main background & alternate bands | 60% |
-| Soft Lavender (`#F5F0FA`) | Editorial section backgrounds | 20% |
-| Deep Plum (`#260638`) & Primary Purple (`#6500A8`) | Headings, CTAs, footer | 15% |
-| Leaf Green (`#69B82B`) | Small accents, checks, status indicators | 5% |
-
-## Running Locally
-
-```bash
-# Install all dependencies (root, frontend, backend)
-npm run install:all
-
-# Start BOTH frontend (http://localhost:3000) & backend (http://localhost:5000)
-npm run dev
-```
-
-## Production Deployment Architecture
-
-`node_modules/`, `.next/`, `.env`, `*.tsbuildinfo`, and runtime submission files (`backend/data/inquiries.json`, `backend/data/applications.json`) are **automatically ignored by Git**. Only clean source code and lockfiles are pushed to GitHub.
-
-### 1. Deploy Backend (`backend/`) → Render / Railway
-- Use the included `render.yaml` blueprint (or set **Root Directory** to `backend`).
-- **Build Command:** `npm install`
+### 1. Backend (`backend/`) → **Render**
+- Connect your GitHub repo in Render (uses `render.yaml`, or set **Root Directory** = `backend`).
+- **Build Command:** `npm ci`
 - **Start Command:** `npm start`
-- **Health Check:** `/api/health`
-- **Env Vars:** `NODE_ENV=production`, `PORT=5000`, `FRONTEND_ORIGIN=https://your-frontend-domain.com`
+- **Health Check Path:** `/api/health`
+- **Environment Variables:**
+  - `NODE_ENV=production`
+  - `PORT=5000`
+  - `FRONTEND_ORIGIN=https://grapec.in,https://www.grapec.in,https://grapec.pages.dev` *(replace with your real Cloudflare Pages / custom domain URL)*
 
-### 2. Deploy Frontend (`frontend/`) → Vercel
-- Import the repo in Vercel and set **Root Directory** to `frontend`.
-- Vercel auto-detects `frontend/vercel.json` (Next.js).
-- **Env Vars:**
-  - `NEXT_PUBLIC_API_URL=https://your-backend-url.onrender.com`
-  - `NEXT_PUBLIC_SITE_URL=https://your-frontend-domain.com`
+### 2. Frontend (`frontend/`) → **Cloudflare Pages**
+- Connect your GitHub repo in **Cloudflare Dashboard → Workers & Pages → Create → Pages**.
+- **Root directory:** `frontend`
+- **Framework preset:** `Next.js (Static HTML Export)`
+- **Build command:** `npm run build`
+- **Build output directory:** `out`
+- **Environment Variables:**
+  - `NEXT_PUBLIC_API_URL=https://your-service.onrender.com` *(your live Render backend URL)*
+  - `NEXT_PUBLIC_SITE_URL=https://grapec.in` *(your live domain)*
 
-## Backend API Endpoints
-
-- `GET /api/health`
-- `GET /api/services`
-- `GET /api/services/:slug`
-- `GET /api/careers`
-- `GET /api/faq`
-- `POST /api/inquiries`
-- `GET /api/inquiries/status/:ticketId`
-- `POST /api/careers/apply`
+> **Security Note:** `.env` files are strictly git-ignored so secrets are never committed to GitHub. Set the exact same variables in the Render & Cloudflare Pages dashboards.

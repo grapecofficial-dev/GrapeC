@@ -11,8 +11,15 @@ import { GENERAL_WHATSAPP_URL, SITE } from "@/lib/site";
 export const metadata: Metadata = {
   title: "About GrapeC — Our Story, Craft & Digital Studio",
   description:
-    "Learn about GrapeC, a modern digital service company helping startups, businesses, and students build fast websites, AI automations, 3D visuals, and academic projects.",
-  alternates: { canonical: `${SITE.url}/about` },
+    "Learn about GrapeC, a modern digital service company helping startups, businesses, and students build fast websites, AI automations, 3D visuals, digital marketing campaigns, and academic projects.",
+  alternates: { canonical: `${SITE.url}/about/` },
+  openGraph: {
+    title: "About GrapeC — Our Story, Craft & Digital Studio",
+    description:
+      "A focused digital service company spanning Web, AI, 3D, Digital Marketing & Academic Builds.",
+    url: `${SITE.url}/about/`,
+    images: [{ url: "/images/about-team.webp", width: 1400, height: 933, alt: "GrapeC Team" }],
+  },
 };
 
 const PRINCIPLES = [

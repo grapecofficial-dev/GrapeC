@@ -10,7 +10,8 @@ import { EDITORIAL_EASE } from "@/components/MotionPrimitives";
 import { GENERAL_WHATSAPP_URL, NAV_SERVICES } from "@/lib/site";
 
 export function Header() {
-  const pathname = usePathname();
+  const rawPathname = usePathname();
+  const pathname = rawPathname === "/" ? "/" : rawPathname?.replace(/\/$/, "") || "/";
   const [menuOpen, setMenuOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);

@@ -9,8 +9,15 @@ import { FAQS } from "@/lib/data/company";
 export const metadata: Metadata = {
   title: "Support, Contact & FAQ",
   description:
-    "Contact GrapeC on WhatsApp or submit a tracked inquiry ticket for website development, AI automation, 3D design, or college project support.",
-  alternates: { canonical: `${SITE.url}/support` },
+    "Contact GrapeC on WhatsApp or submit a tracked inquiry ticket for website development, AI automation, 3D design, digital marketing, or college project support.",
+  alternates: { canonical: `${SITE.url}/support/` },
+  openGraph: {
+    title: "Support, Contact & FAQ | GrapeC",
+    description:
+      "Direct WhatsApp support, tracked inquiry tickets, and answers across all 5 GrapeC practices.",
+    url: `${SITE.url}/support/`,
+    images: [{ url: "/images/service-ai.webp", width: 1200, height: 800, alt: "GrapeC Support" }],
+  },
 };
 
 const faqSchema = {

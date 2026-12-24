@@ -108,6 +108,11 @@ export const metadata: Metadata = {
   alternates: {
     canonical: SITE.url,
   },
+  formatDetection: {
+    email: false,
+    address: false,
+    telephone: false,
+  },
 };
 
 const organizationSchema = {

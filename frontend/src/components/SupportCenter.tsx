@@ -27,6 +27,7 @@ export function SupportCenter() {
   const [type, setType] = useState<"project" | "support">("project");
   const [subject, setSubject] = useState("");
   const [message, setMessage] = useState("");
+  const [website, setWebsite] = useState(""); // honeypot
   const [submitting, setSubmitting] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
   const [createdTicket, setCreatedTicket] = useState<string | null>(null);
@@ -58,6 +59,7 @@ export function SupportCenter() {
         subject,
         message,
         type,
+        website,
       });
       setCreatedTicket(res.ticketId);
       setLookupId(res.ticketId);
@@ -193,6 +195,20 @@ export function SupportCenter() {
                   {formError}
                 </div>
               )}
+
+              {/* Anti-bot honeypot field (hidden from real visitors) */}
+              <div aria-hidden="true" className="hidden">
+                <label htmlFor="sup-website">Website</label>
+                <input
+                  id="sup-website"
+                  name="website"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={website}
+                  onChange={(e) => setWebsite(e.target.value)}
+                />
+              </div>
 
               <div className="flex gap-2">
                 {(["project", "support"] as const).map((mode) => (

@@ -4,13 +4,31 @@ import {
   generateReferenceId,
   sanitizeText,
   isValidEmail,
+  isValidSafeUrl,
 } from "../lib/store.js";
+import { createRateLimiter } from "../lib/rateLimit.js";
 
 const router = Router();
 const COLLECTION = "applications.json";
 
-router.post("/apply", async (req, res) => {
+const applyLimiter = createRateLimiter({
+  windowMs: 15 * 60 * 1000,
+  max: 8,
+  message: "Too many applications submitted recently. Please try again later.",
+});
+
+router.post("/apply", applyLimiter, async (req, res) => {
   try {
+    // Honeypot anti-bot check
+    const honeypot = sanitizeText(req.body?.website, 100);
+    if (honeypot) {
+      return res.status(201).json({
+        success: true,
+        applicationId: generateReferenceId("APP"),
+        message: "Application received. Our team reviews every profile personally.",
+      });
+    }
+
     const fullName = sanitizeText(req.body?.fullName, 120);
     const email = sanitizeText(req.body?.email, 160).toLowerCase();
     const phone = sanitizeText(req.body?.phone, 40);
@@ -28,9 +46,9 @@ router.post("/apply", async (req, res) => {
     if (!role) {
       return res.status(400).json({ error: "Please select the role you are applying for." });
     }
-    if (portfolioUrl && !/^https?:\/\//i.test(portfolioUrl)) {
+    if (!isValidSafeUrl(portfolioUrl)) {
       return res.status(400).json({
-        error: "Portfolio / LinkedIn / GitHub link must start with https:// or http://",
+        error: "Portfolio / LinkedIn / GitHub link must be a valid https:// or http:// URL.",
       });
     }
 
@@ -56,7 +74,7 @@ router.post("/apply", async (req, res) => {
       message: "Application received. Our team reviews every profile personally.",
     });
   } catch (err) {
-    console.error("[careers:apply]", err);
+    console.error("[careers:apply]", err?.message || err);
     res.status(500).json({ error: "Unable to submit application right now." });
   }
 });

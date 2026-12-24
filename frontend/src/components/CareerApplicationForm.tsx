@@ -13,6 +13,7 @@ export function CareerApplicationForm() {
   const [portfolioUrl, setPortfolioUrl] = useState("");
   const [experience, setExperience] = useState("1–2 Years");
   const [note, setNote] = useState("");
+  const [website, setWebsite] = useState(""); // honeypot
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [confirmationId, setConfirmationId] = useState<string | null>(null);
@@ -37,6 +38,7 @@ export function CareerApplicationForm() {
         portfolioUrl,
         experience,
         note,
+        website,
       });
       setConfirmationId(res.applicationId);
       setFullName("");
@@ -165,6 +167,20 @@ export function CareerApplicationForm() {
                   {error}
                 </div>
               )}
+
+              {/* Anti-bot honeypot field (hidden from real visitors) */}
+              <div aria-hidden="true" className="hidden">
+                <label htmlFor="career-website">Website</label>
+                <input
+                  id="career-website"
+                  name="website"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={website}
+                  onChange={(e) => setWebsite(e.target.value)}
+                />
+              </div>
 
               <div className="grid gap-5 sm:grid-cols-2">
                 <div>
