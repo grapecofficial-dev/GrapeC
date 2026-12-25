@@ -1,7 +1,15 @@
+const rawSiteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.grapec.com").replace(
+  /\/$/,
+  ""
+);
+const productionSiteUrl = rawSiteUrl.includes("workers.dev")
+  ? "https://www.grapec.com"
+  : rawSiteUrl;
+
 export const SITE = {
   name: "GrapeC",
   tagline: "Digital Service Company",
-  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://www.grapec.com").replace(/\/$/, ""),
+  url: productionSiteUrl,
   whatsappNumber: "917558186321",
   whatsappDisplay: "+91 75581 86321",
   email: "hello@grapec.in",
