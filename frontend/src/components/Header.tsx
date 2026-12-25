@@ -168,9 +168,9 @@ export function Header() {
         <div className="hidden items-center gap-4 lg:flex">
           <Link
             href="/enquiry"
-            className="inline-flex items-center justify-center rounded-md bg-purple px-5 py-2.5 text-sm font-semibold text-white transition-all hover:-translate-y-px hover:bg-purple-hover hover:shadow-[0_6px_18px_rgba(101,0,168,0.22)]"
+            className="lq dark inline-flex items-center justify-center rounded-md px-5 py-2.5 text-sm font-semibold"
           >
-            Start an Enquiry
+            <span>Start an Enquiry</span>
           </Link>
         </div>
 
@@ -248,9 +248,9 @@ export function Header() {
               <div className="pt-4">
                 <Link
                   href="/enquiry"
-                  className="flex w-full items-center justify-center rounded-md bg-purple px-5 py-3 text-sm font-semibold text-white hover:bg-purple-hover"
+                  className="lq dark flex w-full items-center justify-center rounded-md px-5 py-3 text-sm font-semibold"
                 >
-                  Start an Enquiry
+                  <span>Start an Enquiry</span>
                 </Link>
               </div>
             </nav>

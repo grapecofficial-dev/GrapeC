@@ -324,7 +324,7 @@ export function SupportCenter() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="inline-flex items-center justify-center gap-2 rounded-md bg-purple px-7 py-3 text-sm font-semibold text-white transition-colors hover:bg-purple-hover disabled:opacity-65"
+                className="lq dark inline-flex min-h-[46px] items-center justify-center gap-2 rounded-md px-7 py-3 text-sm font-semibold"
               >
                 {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
                 <span>{submitting ? "Sending..." : "Submit Request"}</span>
@@ -356,7 +356,7 @@ export function SupportCenter() {
                 <button
                   type="submit"
                   disabled={lookingUp}
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-md bg-plum px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-purple disabled:opacity-65"
+                  className="lq dark inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-md px-4 py-2.5 text-sm font-semibold"
                 >
                   {lookingUp ? (
                     <Loader2 className="h-4 w-4 animate-spin" />
@@ -403,7 +403,7 @@ export function SupportCenter() {
                 href={GENERAL_WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-5 inline-flex items-center gap-2 rounded-md bg-purple px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-purple-hover"
+                className="lq dark mt-5 inline-flex min-h-[44px] items-center gap-2 rounded-md px-5 py-2.5 text-sm font-semibold"
               >
                 <MessageCircle className="h-4 w-4" />
                 <span>Open WhatsApp Chat</span>

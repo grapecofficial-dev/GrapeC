@@ -143,7 +143,7 @@ export default function ServicesOverviewPage() {
                     <div className="mt-7 flex flex-col gap-3 border-t border-border pt-5 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4 sm:pt-6">
                       <Link
                         href={`/services/${service.slug}`}
-                        className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md bg-purple px-5 py-2.5 text-sm font-semibold text-white transition-all hover:-translate-y-px hover:bg-purple-hover"
+                        className="lq dark inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md px-5 py-2.5 text-sm font-semibold"
                       >
                         <span>Open {service.shortTitle}</span>
                         <ArrowRight className="h-4 w-4" />
@@ -234,7 +234,7 @@ export default function ServicesOverviewPage() {
             href={GENERAL_WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-md bg-purple px-6 py-3 text-sm font-semibold text-white transition-all hover:-translate-y-px hover:bg-purple-hover sm:w-auto"
+            className="lq dark inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-md px-6 py-3 text-sm font-semibold sm:w-auto"
           >
             <MessageCircle className="h-4 w-4" />
             <span>Talk to GrapeC</span>

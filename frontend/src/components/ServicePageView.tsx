@@ -109,7 +109,7 @@ export function ServicePageView({ service }: ServicePageViewProps) {
                 <div className="mt-8 flex flex-wrap items-center gap-4">
                   <a
                     href="#packages"
-                    className="inline-flex items-center gap-2 rounded-md bg-purple px-6 py-3 text-sm font-semibold text-white transition-all hover:-translate-y-px hover:bg-purple-hover"
+                    className="lq dark inline-flex min-h-[46px] items-center gap-2 rounded-md px-6 py-3 text-sm font-semibold"
                   >
                     <span>{service.plans ? "View Pricing Plans" : "Explore Domains & Formats"}</span>
                     <ArrowRight className="h-4 w-4" />
@@ -118,9 +118,9 @@ export function ServicePageView({ service }: ServicePageViewProps) {
                     href={GENERAL_WHATSAPP_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-md border border-border px-6 py-3 text-sm font-semibold text-plum transition-colors hover:border-purple hover:text-purple"
+                    className="lq inline-flex min-h-[46px] items-center gap-2 rounded-md px-6 py-3 text-sm font-semibold"
                   >
-                    <MessageCircle className="h-4 w-4 text-green-dark" />
+                    <MessageCircle className="h-4 w-4" />
                     <span>Ask on WhatsApp</span>
                   </a>
                 </div>
@@ -275,10 +275,8 @@ export function ServicePageView({ service }: ServicePageViewProps) {
                         href={plan.whatsappUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={`mt-7 inline-flex w-full items-center justify-center gap-2 rounded-md px-4 py-2.5 text-sm font-semibold transition-colors ${
-                          featured
-                            ? "bg-purple text-white hover:bg-purple-hover"
-                            : "border border-plum/20 bg-white text-plum hover:border-purple hover:bg-lavender hover:text-purple"
+                        className={`lq mt-7 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-md px-4 py-2.5 text-sm font-semibold ${
+                          featured ? "dark" : ""
                         }`}
                       >
                         <span>{plan.ctaLabel}</span>
@@ -363,10 +361,8 @@ export function ServicePageView({ service }: ServicePageViewProps) {
                           href={item.whatsappUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className={`mt-7 inline-flex w-full items-center justify-center gap-2 rounded-md px-4 py-2.5 text-sm font-semibold transition-colors ${
-                            item.highlighted
-                              ? "bg-purple text-white hover:bg-purple-hover"
-                              : "border border-plum/20 bg-white text-plum hover:border-purple hover:bg-lavender hover:text-purple"
+                          className={`lq mt-7 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-md px-4 py-2.5 text-sm font-semibold ${
+                            item.highlighted ? "dark" : ""
                           }`}
                         >
                           <span>{item.ctaLabel}</span>
@@ -567,16 +563,16 @@ export function ServicePageView({ service }: ServicePageViewProps) {
               href={GENERAL_WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-md bg-purple px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-purple-hover"
+              className="lq dark inline-flex min-h-[46px] items-center gap-2 rounded-md px-6 py-3 text-sm font-semibold"
             >
               <MessageCircle className="h-4 w-4" />
               <span>Chat on WhatsApp</span>
             </a>
             <Link
               href="/support"
-              className="inline-flex items-center rounded-md border border-white/25 px-6 py-3 text-sm font-semibold text-white transition-colors hover:border-green hover:text-green"
+              className="lq on-dark inline-flex min-h-[46px] items-center rounded-md px-6 py-3 text-sm font-semibold"
             >
-              Open Inquiry Form
+              <span>Open Inquiry Form</span>
             </Link>
           </div>
         </div>

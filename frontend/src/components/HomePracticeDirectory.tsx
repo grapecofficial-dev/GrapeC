@@ -147,7 +147,7 @@ export function HomePracticeDirectory() {
                   <div className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-5">
                     <Link
                       href={`/services/${active.slug}`}
-                      className="group inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md bg-purple px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-purple-hover sm:justify-start"
+                      className="lq dark group inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md px-5 py-2.5 text-sm font-semibold sm:justify-start"
                     >
                       <span>View Packages &amp; Details</span>
                       <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />

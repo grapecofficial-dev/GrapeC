@@ -104,16 +104,16 @@ export default function AboutPage() {
                 <div className="mt-8 flex flex-wrap gap-4">
                   <Link
                     href="/services"
-                    className="inline-flex items-center gap-2 rounded-md bg-purple px-6 py-3 text-sm font-semibold text-white transition-all hover:-translate-y-px hover:bg-purple-hover"
+                    className="lq dark inline-flex min-h-[46px] items-center gap-2 rounded-md px-6 py-3 text-sm font-semibold"
                   >
                     <span>Explore Services</span>
                     <ArrowRight className="h-4 w-4" />
                   </Link>
                   <Link
                     href="/careers"
-                    className="inline-flex items-center rounded-md border border-border px-6 py-3 text-sm font-semibold text-plum transition-colors hover:border-purple hover:text-purple"
+                    className="lq inline-flex min-h-[46px] items-center rounded-md px-6 py-3 text-sm font-semibold"
                   >
-                    Join the Team
+                    <span>Join the Team</span>
                   </Link>
                 </div>
               </HeroStaggerItem>
@@ -303,16 +303,16 @@ export default function AboutPage() {
               href={GENERAL_WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-md bg-purple px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-purple-hover"
+              className="lq dark inline-flex min-h-[46px] items-center gap-2 rounded-md px-6 py-3 text-sm font-semibold"
             >
               <MessageCircle className="h-4 w-4" />
               <span>WhatsApp GrapeC</span>
             </a>
             <Link
               href="/support"
-              className="inline-flex items-center rounded-md border border-white/25 px-6 py-3 text-sm font-semibold text-white transition-colors hover:border-green hover:text-green"
+              className="lq on-dark inline-flex min-h-[46px] items-center rounded-md px-6 py-3 text-sm font-semibold"
             >
-              Contact &amp; Support
+              <span>Contact &amp; Support</span>
             </Link>
           </div>
         </div>

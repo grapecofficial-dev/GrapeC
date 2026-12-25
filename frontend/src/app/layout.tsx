@@ -6,6 +6,7 @@ import { Footer } from "@/components/Footer";
 import { JsonLd } from "@/components/JsonLd";
 import { MotionProvider, ScrollProgressBar } from "@/components/MotionPrimitives";
 import { GrapeBotWidget } from "@/components/chatbot/GrapeBotWidget";
+import { LiquidButtonEnhancer } from "@/components/LiquidButtonEnhancer";
 import { SITE } from "@/lib/site";
 
 export const viewport: Viewport = {
@@ -172,6 +173,7 @@ export default function RootLayout({
             {children}
           </main>
           <Footer />
+          <LiquidButtonEnhancer />
           <GrapeBotWidget />
         </MotionProvider>
 

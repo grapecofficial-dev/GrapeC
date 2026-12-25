@@ -57,7 +57,7 @@ export default function HomePage() {
                 <div className="mt-7 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
                   <Link
                     href="/services"
-                    className="group inline-flex min-h-[46px] items-center justify-center gap-2 rounded-md bg-purple px-6 py-3 text-sm font-semibold text-white transition-all hover:-translate-y-px hover:bg-purple-hover hover:shadow-[0_8px_22px_rgba(101,0,168,0.22)]"
+                    className="lq dark group inline-flex min-h-[46px] items-center justify-center gap-2 rounded-md px-6 py-3 text-sm font-semibold"
                   >
                     <span>Explore Our Services</span>
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
@@ -66,14 +66,14 @@ export default function HomePage() {
                     href={GENERAL_WHATSAPP_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-md border border-border px-6 py-3 text-sm font-semibold text-plum transition-colors hover:border-purple hover:text-purple"
+                    className="lq inline-flex min-h-[46px] items-center justify-center gap-2 rounded-md px-6 py-3 text-sm font-semibold"
                   >
-                    <MessageCircle className="h-4 w-4 text-green-dark" />
+                    <MessageCircle className="h-4 w-4" />
                     <span>Talk on WhatsApp</span>
                   </a>
                   <Link
                     href="/enquiry"
-                    className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-md border border-purple/30 bg-lavender/70 px-6 py-3 text-sm font-semibold text-purple transition-colors hover:border-purple hover:bg-lavender"
+                    className="lq inline-flex min-h-[46px] items-center justify-center gap-2 rounded-md px-6 py-3 text-sm font-semibold"
                   >
                     <FileText className="h-4 w-4" />
                     <span>Enquiry Form</span>
@@ -368,14 +368,14 @@ export default function HomePage() {
                 <div className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:gap-4">
                   <Link
                     href="/services/3d-design"
-                    className="group inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md border border-plum/20 bg-white px-5 py-2.5 text-sm font-semibold text-plum transition-colors hover:border-purple hover:text-purple"
+                    className="lq group inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md px-5 py-2.5 text-sm font-semibold"
                   >
                     <span>3D Design Services</span>
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                   </Link>
                   <Link
                     href="/services/college-projects"
-                    className="group inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md border border-plum/20 bg-white px-5 py-2.5 text-sm font-semibold text-plum transition-colors hover:border-purple hover:text-purple"
+                    className="lq group inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md px-5 py-2.5 text-sm font-semibold"
                   >
                     <span>College Projects &amp; IEEE</span>
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
@@ -505,16 +505,16 @@ export default function HomePage() {
                     href={GENERAL_WHATSAPP_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-md bg-purple px-6 py-3 text-sm font-semibold text-white transition-all hover:-translate-y-px hover:bg-purple-hover"
+                    className="lq dark inline-flex min-h-[46px] items-center justify-center gap-2 rounded-md px-6 py-3 text-sm font-semibold"
                   >
                     <MessageCircle className="h-4 w-4" />
                     <span>Message GrapeC on WhatsApp</span>
                   </a>
                   <Link
                     href="/support"
-                    className="inline-flex min-h-[46px] items-center justify-center rounded-md border border-white/25 px-6 py-3 text-sm font-semibold text-white transition-colors hover:border-green hover:text-green"
+                    className="lq on-dark inline-flex min-h-[46px] items-center justify-center rounded-md px-6 py-3 text-sm font-semibold"
                   >
-                    Submit an Inquiry Ticket
+                    <span>Submit an Inquiry Ticket</span>
                   </Link>
                 </div>
               </div>

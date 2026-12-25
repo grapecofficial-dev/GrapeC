@@ -209,16 +209,16 @@ export function EnquiryForm() {
                 href={whatsappPreviewUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-green-dark px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-green"
+                className="lq dark inline-flex min-h-[44px] items-center gap-2 rounded-md px-5 py-2.5 text-sm font-semibold"
               >
                 <MessageCircle className="h-4 w-4" />
                 <span>Also Ping on WhatsApp</span>
               </a>
               <Link
                 href="/support"
-                className="inline-flex min-h-[44px] items-center rounded-md border border-border bg-white px-5 py-2.5 text-sm font-semibold text-plum transition-colors hover:border-purple hover:text-purple"
+                className="lq inline-flex min-h-[44px] items-center rounded-md px-5 py-2.5 text-sm font-semibold"
               >
-                Track Ticket Status
+                <span>Track Ticket Status</span>
               </Link>
               <button
                 type="button"
@@ -491,7 +491,7 @@ export function EnquiryForm() {
         <button
           type="submit"
           disabled={submitting}
-          className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-md bg-purple px-6 py-3 text-sm font-semibold text-white transition-all hover:-translate-y-px hover:bg-purple-hover disabled:opacity-65 sm:flex-none"
+          className="lq dark inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-md px-6 py-3 text-sm font-semibold sm:flex-none"
         >
           {submitting ? (
             <Loader2 className="h-4 w-4 animate-spin" />
@@ -505,7 +505,7 @@ export function EnquiryForm() {
           href={whatsappPreviewUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-md border border-green-dark/30 bg-green-tint px-6 py-3 text-sm font-semibold text-green-dark transition-colors hover:bg-green hover:text-white sm:flex-none"
+          className="lq inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-md px-6 py-3 text-sm font-semibold sm:flex-none"
         >
           <MessageCircle className="h-4 w-4" />
           <span>Send via WhatsApp</span>

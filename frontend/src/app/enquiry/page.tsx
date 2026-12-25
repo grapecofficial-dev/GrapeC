@@ -83,7 +83,7 @@ export default function EnquiryPage() {
                 href={GENERAL_WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-5 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-md bg-purple px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-purple-hover"
+                className="lq dark mt-5 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-md px-5 py-2.5 text-sm font-semibold"
               >
                 <MessageCircle className="h-4 w-4" />
                 <span>{SITE.whatsappDisplay}</span>

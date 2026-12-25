@@ -106,7 +106,7 @@ export function CareerApplicationForm() {
                 <button
                   type="button"
                   onClick={() => pickRole(role.title)}
-                  className="inline-flex shrink-0 items-center justify-center gap-2 rounded-md border border-plum/20 bg-white px-5 py-2.5 text-sm font-semibold text-plum transition-colors hover:border-purple hover:bg-purple hover:text-white"
+                  className="lq inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-md px-5 py-2.5 text-sm font-semibold"
                 >
                   <span>Apply for Role</span>
                   <ArrowRight className="h-4 w-4" />
@@ -301,7 +301,7 @@ export function CareerApplicationForm() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="inline-flex items-center justify-center gap-2 rounded-md bg-purple px-7 py-3 text-sm font-semibold text-white transition-colors hover:bg-purple-hover disabled:opacity-65"
+                className="lq dark inline-flex min-h-[46px] items-center justify-center gap-2 rounded-md px-7 py-3 text-sm font-semibold"
               >
                 {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
                 <span>{submitting ? "Submitting..." : "Submit Application"}</span>
