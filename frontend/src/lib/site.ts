@@ -1,7 +1,7 @@
 export const SITE = {
   name: "GrapeC",
   tagline: "Digital Service Company",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://grapec.in",
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://www.grapec.com").replace(/\/$/, ""),
   whatsappNumber: "917558186321",
   whatsappDisplay: "+91 75581 86321",
   email: "hello@grapec.in",

@@ -15,4 +15,4 @@ services:
       - key: PORT
         value: 5000
       - key: FRONTEND_ORIGIN
-        value: https://grapec.in,https://www.grapec.in,https://grapec.pages.dev
+        value: https://www.grapec.com,https://grapec.com,https://grapec.grapecofficial.workers.dev

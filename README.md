@@ -57,7 +57,7 @@ GrapeC/
 - **Environment Variables:**
   - `NODE_ENV=production`
   - `PORT=5000`
-  - `FRONTEND_ORIGIN=https://grapec.in,https://www.grapec.in,https://grapec.pages.dev` *(replace with your real Cloudflare Pages / custom domain URL)*
+  - `FRONTEND_ORIGIN=https://www.grapec.com,https://grapec.com,https://grapec.grapecofficial.workers.dev` *(your live domain)*
 
 ### 2. Frontend (`frontend/`) → **Cloudflare Pages**
 - Connect your GitHub repo in **Cloudflare Dashboard → Workers & Pages → Create → Pages**.
@@ -67,6 +67,6 @@ GrapeC/
 - **Build output directory:** `out`
 - **Environment Variables:**
   - `NEXT_PUBLIC_API_URL=https://your-service.onrender.com` *(your live Render backend URL)*
-  - `NEXT_PUBLIC_SITE_URL=https://grapec.in` *(your live domain)*
+  - `NEXT_PUBLIC_SITE_URL=https://www.grapec.com` *(your live domain)*
 
 > **Security Note:** `.env` files are strictly git-ignored so secrets are never committed to GitHub. Set the exact same variables in the Render & Cloudflare Pages dashboards.
