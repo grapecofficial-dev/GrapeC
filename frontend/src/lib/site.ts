@@ -12,7 +12,10 @@ export const SITE = {
   url: productionSiteUrl,
   whatsappNumber: "917558186321",
   whatsappDisplay: "+91 75581 86321",
-  email: "hello@grapec.in",
+  email: "support@grapec.com",
+  hrEmail: "hr@grapec.com",
+  founderEmail: "founder@grapec.com",
+  ceoEmail: "ceo@grapec.com",
   location: "India · Serving Clients Worldwide",
   hours: "Mon – Sat, 9:30 AM – 7:30 PM IST",
   defaultTitle:

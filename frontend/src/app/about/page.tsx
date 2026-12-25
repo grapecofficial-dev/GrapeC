@@ -286,6 +286,42 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {/* Direct Contacts by Department */}
+      <section className="border-t border-border bg-lavender/60 py-14 sm:py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-8">
+          <div className="max-w-xl">
+            <p className="text-xs font-semibold tracking-[0.14em] text-purple uppercase">
+              Direct Email Directory
+            </p>
+            <h2 className="mt-2 text-2xl font-bold tracking-tight text-plum sm:text-3xl">
+              Reach the right desk directly.
+            </h2>
+          </div>
+          <dl className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { role: "Support & Projects", email: SITE.email },
+              { role: "Careers & Hiring", email: SITE.hrEmail },
+              { role: "Founder", email: SITE.founderEmail },
+              { role: "CEO & Partnerships", email: SITE.ceoEmail },
+            ].map((item) => (
+              <div key={item.email} className="rounded-xl border border-border bg-white p-5">
+                <dt className="text-xs font-semibold tracking-wider text-muted uppercase">
+                  {item.role}
+                </dt>
+                <dd className="mt-2">
+                  <a
+                    href={`mailto:${item.email}`}
+                    className="break-all font-mono text-sm font-semibold text-purple hover:underline"
+                  >
+                    {item.email}
+                  </a>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
       {/* CTA */}
       <section className="bg-plum py-16 text-white">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-5 sm:px-8 lg:flex-row lg:items-center">

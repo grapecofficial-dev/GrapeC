@@ -127,6 +127,16 @@ export default function CareersPage() {
                   </div>
                 ))}
               </div>
+              <p className="mt-8 text-sm text-body">
+                Prefer emailing your resume or portfolio directly? Reach our hiring team at{" "}
+                <a
+                  href={`mailto:${SITE.hrEmail}`}
+                  className="font-semibold text-purple underline-offset-4 hover:underline"
+                >
+                  {SITE.hrEmail}
+                </a>
+                .
+              </p>
             </div>
           </Reveal>
         </div>
