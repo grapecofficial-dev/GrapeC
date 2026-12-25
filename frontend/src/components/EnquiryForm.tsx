@@ -266,95 +266,9 @@ export function EnquiryForm() {
         />
       </div>
 
-      {/* Step 1: Select Domain (highlighted important field!) */}
+      {/* Step 1: Your Contact Details */}
       <div>
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h3 className="text-sm font-bold text-plum">
-            1. Which Domain Is Your Enquiry For? <span className="text-purple">*</span>
-          </h3>
-          <span className="rounded-full bg-green-tint px-2.5 py-0.5 text-[11px] font-semibold text-green-dark">
-            Required
-          </span>
-        </div>
-        <p className="mt-1 text-xs text-muted">
-          Pick a domain below so the right GrapeC specialist reviews your brief.
-        </p>
-
-        <div className="mt-3 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
-          {DOMAIN_OPTIONS.map((item) => {
-            const active = domain === item.value;
-            return (
-              <button
-                key={item.value}
-                type="button"
-                onClick={() => handleDomainChange(item.value)}
-                className={`rounded-xl border p-3.5 text-left transition-all ${
-                  active
-                    ? "border-purple bg-lavender/70 ring-1 ring-purple"
-                    : "border-border bg-neutral-soft/50 hover:border-purple/45 hover:bg-white"
-                }`}
-              >
-                <span className="flex items-center gap-2 text-sm font-bold text-plum">
-                  <span
-                    className={`h-2 w-2 shrink-0 rounded-full ${
-                      active ? "bg-green" : "bg-border"
-                    }`}
-                  />
-                  <span>{item.value}</span>
-                </span>
-                <span className="mt-1 block text-[11.5px] leading-snug text-muted">
-                  {item.description}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Accessible native select synced with domain cards */}
-        <div className="mt-4 grid gap-4 sm:grid-cols-2">
-          <div>
-            <label htmlFor="enq-domain" className="block text-xs font-semibold text-plum">
-              Selected Domain
-            </label>
-            <select
-              id="enq-domain"
-              required
-              value={domain}
-              onChange={(e) => handleDomainChange(e.target.value)}
-              className="mt-1.5 w-full rounded-md border border-border bg-white px-3.5 py-2.5 text-sm font-medium text-plum focus:border-purple focus:outline-none"
-            >
-              {DOMAIN_OPTIONS.map((item) => (
-                <option key={item.value} value={item.value}>
-                  {item.value}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div>
-            <label htmlFor="enq-sub" className="block text-xs font-semibold text-plum">
-              Specific Service / Package
-            </label>
-            <select
-              id="enq-sub"
-              value={subOption}
-              onChange={(e) => setSubOption(e.target.value)}
-              className="mt-1.5 w-full rounded-md border border-border bg-white px-3.5 py-2.5 text-sm text-plum focus:border-purple focus:outline-none"
-            >
-              {activeDomainObj.subOptions.map((opt) => (
-                <option key={opt} value={opt}>
-                  {opt}
-                </option>
-              ))}
-            </select>
-          </div>
-        </div>
-      </div>
-
-      <div className="h-px bg-border" />
-
-      {/* Step 2: Your Contact Details */}
-      <div>
-        <h3 className="text-sm font-bold text-plum">2. Your Contact Details</h3>
+        <h3 className="text-sm font-bold text-plum">1. Your Contact Details</h3>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <div>
             <label htmlFor="enq-name" className="block text-xs font-semibold text-plum">
@@ -416,10 +330,45 @@ export function EnquiryForm() {
 
       <div className="h-px bg-border" />
 
-      {/* Step 3: Scope, Budget & Timeline */}
+      {/* Step 2: Scope, Budget & Requirements (includes Domain & Package dropdowns) */}
       <div>
-        <h3 className="text-sm font-bold text-plum">3. Scope, Budget &amp; Requirements</h3>
+        <h3 className="text-sm font-bold text-plum">2. Scope, Budget &amp; Requirements</h3>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          <div>
+            <label htmlFor="enq-domain" className="block text-xs font-semibold text-plum">
+              Domain <span className="text-purple">*</span>
+            </label>
+            <select
+              id="enq-domain"
+              required
+              value={domain}
+              onChange={(e) => handleDomainChange(e.target.value)}
+              className="mt-1.5 w-full rounded-md border border-border bg-white px-3.5 py-2.5 text-sm font-medium text-plum focus:border-purple focus:outline-none"
+            >
+              {DOMAIN_OPTIONS.map((item) => (
+                <option key={item.value} value={item.value}>
+                  {item.value}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label htmlFor="enq-sub" className="block text-xs font-semibold text-plum">
+              Specific Service / Package
+            </label>
+            <select
+              id="enq-sub"
+              value={subOption}
+              onChange={(e) => setSubOption(e.target.value)}
+              className="mt-1.5 w-full rounded-md border border-border bg-white px-3.5 py-2.5 text-sm text-plum focus:border-purple focus:outline-none"
+            >
+              {activeDomainObj.subOptions.map((opt) => (
+                <option key={opt} value={opt}>
+                  {opt}
+                </option>
+              ))}
+            </select>
+          </div>
           <div>
             <label htmlFor="enq-budget" className="block text-xs font-semibold text-plum">
               Estimated Budget
