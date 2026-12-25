@@ -75,6 +75,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/enquiry" className="text-white/85 transition-colors hover:text-green">
+                  Enquiry Form
+                </Link>
+              </li>
+              <li>
                 <Link href="/support" className="text-white/85 transition-colors hover:text-green">
                   Support &amp; FAQ
                 </Link>

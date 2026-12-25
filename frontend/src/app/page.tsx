@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Check, MessageCircle } from "lucide-react";
+import { ArrowRight, Check, FileText, MessageCircle } from "lucide-react";
 import { HomePracticeDirectory } from "@/components/HomePracticeDirectory";
 import {
   HeroEntrance,
@@ -71,6 +71,13 @@ export default function HomePage() {
                     <MessageCircle className="h-4 w-4 text-green-dark" />
                     <span>Talk on WhatsApp</span>
                   </a>
+                  <Link
+                    href="/enquiry"
+                    className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-md border border-purple/30 bg-lavender/70 px-6 py-3 text-sm font-semibold text-purple transition-colors hover:border-purple hover:bg-lavender"
+                  >
+                    <FileText className="h-4 w-4" />
+                    <span>Enquiry Form</span>
+                  </Link>
                 </div>
               </HeroStaggerItem>
 

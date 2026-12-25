@@ -7,7 +7,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown, Menu, X, ArrowUpRight } from "lucide-react";
 import { BrandLogo } from "@/components/BrandLogo";
 import { EDITORIAL_EASE } from "@/components/MotionPrimitives";
-import { GENERAL_WHATSAPP_URL, NAV_SERVICES } from "@/lib/site";
+import { NAV_SERVICES } from "@/lib/site";
 
 export function Header() {
   const rawPathname = usePathname();
@@ -166,14 +166,12 @@ export function Header() {
 
         {/* Desktop action */}
         <div className="hidden items-center gap-4 lg:flex">
-          <a
-            href={GENERAL_WHATSAPP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            href="/enquiry"
             className="inline-flex items-center justify-center rounded-md bg-purple px-5 py-2.5 text-sm font-semibold text-white transition-all hover:-translate-y-px hover:bg-purple-hover hover:shadow-[0_6px_18px_rgba(101,0,168,0.22)]"
           >
-            Start a Project
-          </a>
+            Start an Enquiry
+          </Link>
         </div>
 
         {/* Mobile menu trigger */}
@@ -248,14 +246,12 @@ export function Header() {
                 Support
               </Link>
               <div className="pt-4">
-                <a
-                  href={GENERAL_WHATSAPP_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <Link
+                  href="/enquiry"
                   className="flex w-full items-center justify-center rounded-md bg-purple px-5 py-3 text-sm font-semibold text-white hover:bg-purple-hover"
                 >
-                  Start a Project on WhatsApp
-                </a>
+                  Start an Enquiry
+                </Link>
               </div>
             </nav>
           </motion.div>

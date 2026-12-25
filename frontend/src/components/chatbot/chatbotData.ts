@@ -35,6 +35,7 @@ export const CHAT_TREE: Record<string, ChatNode> = {
       { label: "About GrapeC", nextId: "about" },
       { label: "Careers & Open Roles", nextId: "careers" },
       { label: "Support & Ticket Help", nextId: "support" },
+      { label: "Submit Enquiry Form", href: "/enquiry" },
       {
         label: "Connect to Agent (WhatsApp)",
         accent: "green",

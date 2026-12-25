@@ -30,7 +30,8 @@ interface ChatEntry {
 
 function getBotSizePx(): number {
   if (typeof window === "undefined") return 96;
-  if (window.innerWidth < 640) return 58;
+  if (window.innerWidth < 420) return 64;
+  if (window.innerWidth < 640) return 72;
   if (window.innerWidth < 1024) return 80;
   return 96;
 }
@@ -646,7 +647,7 @@ export function GrapeBotWidget() {
         <GrapeBotCharacter
           mood={mood}
           facingLeft={facingLeft}
-          className="h-12 w-12 drop-shadow-[0_7px_12px_rgba(38,6,56,0.2)] min-[420px]:h-14 min-[420px]:w-14 sm:h-20 sm:w-20 lg:h-24 lg:w-24"
+          className="h-16 w-16 drop-shadow-[0_7px_12px_rgba(38,6,56,0.2)] min-[420px]:h-[72px] min-[420px]:w-[72px] sm:h-20 sm:w-20 lg:h-24 lg:w-24"
         />
       </div>
 

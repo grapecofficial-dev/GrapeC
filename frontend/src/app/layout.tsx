@@ -174,6 +174,27 @@ export default function RootLayout({
           <Footer />
           <GrapeBotWidget />
         </MotionProvider>
+
+        {/* Google Tag Manager & Google Analytics 4 */}
+        <Script
+          id="gtm-script"
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-PW8JVGKV"
+          strategy="afterInteractive"
+        />
+        <Script
+          id="ga4-script"
+          src="https://www.googletagmanager.com/gtag/js?id=G-BQ95C2WT51"
+          strategy="afterInteractive"
+        />
+        <Script id="ga4-init" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+            gtag('js', new Date());
+            gtag('config', 'G-BQ95C2WT51');
+          `}
+        </Script>
       </body>
     </html>
   );
